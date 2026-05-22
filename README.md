@@ -4,6 +4,44 @@ External self-observer chip for `spark-intelligence-builder`.
 
 This repo implements only the chip side of Builder's observer handoff flow. Builder remains the authority for truth, packet persistence, watchtower state, and hook execution governance.
 
+## Installation
+
+### Prerequisites
+
+- Python 3.10 or higher
+- pip
+
+### Setup
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd domain-chip-self-observer
+```
+
+2. Create a virtual environment (recommended):
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+If no `requirements.txt` exists, the project has no external dependencies beyond the Python standard library.
+
+## Getting Started
+
+After installation, you can run the chip against a sample handoff payload:
+
+```bash
+python -m src.domain_chip_self_observer packets --input tests/fixtures/observer_handoff.json --output out.json
+```
+
+This will process the observer handoff and write the results to `out.json`.
+
 ## Status
 
 This runtime is implemented and Builder-compatible.
